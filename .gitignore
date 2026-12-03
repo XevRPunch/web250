@@ -2,6 +2,7 @@
 /private/db_credentials.php
 db_credentials.php
 /sandbox/
+*_sandbox/
 */vendor/
 # ------------------------------------------------------------
 # Operating-system files
