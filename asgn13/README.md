@@ -22,11 +22,30 @@ One GET to iNaturalist for a scientific name on a detail page, small result limi
 ## Student README questions (answer before submitting)
 
 1. Why use scientific names and `http_build_query()` instead of concatenating raw input?
+  Scientific names are more precise, and spaces and special characters have meaning in URLs so should be encoded.
 2. What does `json_decode($body, true)` do, and why is `results` a nested array?
+  json_decode($body, true) converts the string into a usable PHP associative aray.
 3. Why check the photo license rather than the observation license?
+  An observation can have multiple photos of differing licenses.
 4. Why use a separate API service and a cache? What is the difference between `api` and `cache` on screen?
+  The API is where you initially get the photo from, and information about that photo can be stored in the cache so that it can be more easily found later. The API is external and the cache is internal to your site. It makes no difference where the image is coming from to the user, though.
 5. What happens when the external service fails? How did you test that without breaking login or CRUD?
+  The rest of the bird information displays fine, and a message informs the user that the photograph is temporarily unavailable. Tested by adding 'BIRD_API_ENABLED=false' to .env.
 
 ## Test notes
 
 Record two bird scientific names tested, results/attribution, cache refresh result, fallback result, visitor/member/admin tests, and local + deployed URLs. If live requests are blocked on your host, document the error and show your instructor the offline fixture checks and local live attempt.
+
+Cyanocitta cristata
+1. Results/attribution: Photo information: api, (c) Sheila S, some rights reserved (CC BY) (CC-BY)
+2. Results/attribution: Photo information: cache, (c) Sheila S, some rights reserved (CC BY) (CC-BY)
+3. Photograph temporarily unavailable. Bird information is still available.
+4. Visible to all users
+5. https://xevpunch.nfshost.com/web250/asgn13/public/bird.php?id=3
+
+Turdus migratorius
+1. Results/attribution: Phot information: api, (c) blu1iroi, some rights reserved (CC BY) (CC-BY)
+2. Results/attribution: Phot information: cache, (c) blu1iroi, some rights reserved (CC BY) (CC-BY)
+3. Photograph temporarily unavailable. Bird information is still available.
+4. Visible to all users
+5. https://xevpunch.nfshost.com/web250/asgn13/public/bird.php?id=2
