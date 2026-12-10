@@ -56,7 +56,11 @@
 
       <a href="asgn11/public/birds.php"><li>Asgn-11 - Members, Login, and Bird Permissions</li></a>
 
-      <a href="asgn12/public/birds.php"><li id="latest">Asgn-12 - Admin</li></a>
+      <a href="asgn12/public/birds.php"><li>Asgn-12 - Admin</li></a>
+
+      <a href="asgn13/public/birds.php"><li>Asgn-13 - Using a Web API</li></a>
+
+      <a href="asgn14/index.php"><li id="latest">Asgn-14 - Build a PDO coding tool using AI</li></a>
     </ol>
   </body>
 
